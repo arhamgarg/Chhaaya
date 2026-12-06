@@ -4,6 +4,8 @@ A Hindi, English and Hinglish health assistant with guideline-grounded answers, 
 
 Claude Sonnet 5.5 handles text and photos. Sarvam is a manual fallback; speech is off by default. A fine-tuned MuRIL classifier routes messages, and local BGE-M3 embeddings retrieve guidelines. MuRIL is the only model we train.
 
+Team: [Arham Garg](https://github.com/arhamgarg) built guideline retrieval and answers, danger-sign detection, lab-report and prescription reading, reminders, the MuRIL router and the browser demo. [Ananya Bottu](https://github.com/AnanyaBottu) built the scaffold, WhatsApp webhook, message worker, voice notes, ASHA escalation, the intent dataset and the evaluation harness. [SheethalRaj6](https://github.com/SheethalRaj6) built the database schema and the knowledge corpus.
+
 ## Run
 
 Use Python 3.12, Docker, a configured `.env`, and the saved checkpoint in `data/intent/model/`. Then:
