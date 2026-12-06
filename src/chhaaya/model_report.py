@@ -1,6 +1,8 @@
 """Publish saved model evidence without training or making provider calls."""
 
+import json
 import math
+import statistics
 from pathlib import Path
 
 SCORES = {
@@ -102,6 +104,27 @@ SHAP values are approximate.
 """
 
 
+def routing_choice(data: dict) -> str:
+    accuracy = {
+        model["id"]: model["metrics"]["overall"]["accuracy"] for model in data["models"]
+    }
+    benchmark = json.loads(Path("data/intent/results.json").read_text())["results"]
+    latency = {
+        model: statistics.median(
+            row["median_ms"] for row in benchmark if row["model"] == model
+        )
+        for model in ("muril", "sarvam-105b")
+    }
+    return (
+        f"Sarvam-105B zero-shot is more accurate than MuRIL "
+        f"({accuracy['sarvam-105b']:.3f} vs {accuracy['muril']:.3f}). "
+        f"Chhaaya routes with MuRIL because it classifies a message on CPU in about "
+        f"{latency['muril']:.0f} ms with no API charge, against about "
+        f"{latency['sarvam-105b']:.0f} ms for a paid Sarvam call, and it gives the "
+        "class probabilities that the confidence rule and SHAP use."
+    )
+
+
 def sections(data: dict, figures: str = "figures", *, compact: bool = False) -> str:
     rows = data["test"]["rows"]
     lines = [
@@ -112,6 +135,8 @@ def sections(data: dict, figures: str = "figures", *, compact: bool = False) -> 
         "score in each column, including ties. P = precision, R = recall. "
         "AUC uses one-vs-rest class probabilities; "
         "saved hard-label baselines have no AUC.",
+        "",
+        routing_choice(data),
         "",
         comparison(data),
         "",

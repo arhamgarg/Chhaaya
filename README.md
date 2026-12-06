@@ -27,6 +27,8 @@ uv run ruff check . && uv run ruff format --check . && uv run ty check && uv run
 
 Held-out intent test set: 120 messages. MuRIL is the only model trained here; keywords and Sarvam are comparison baselines. Bold marks the best score in each column, including ties. P = precision, R = recall. AUC uses one-vs-rest class probabilities; saved hard-label baselines have no AUC.
 
+Sarvam-105B zero-shot is more accurate than MuRIL (0.967 vs 0.908). Chhaaya routes with MuRIL because it classifies a message on CPU in about 11 ms with no API charge, against about 170 ms for a paid Sarvam call, and it gives the class probabilities that the confidence rule and SHAP use.
+
 | Model | Accuracy | P macro | P weighted | R macro | R weighted | F1 macro | F1 weighted | AUC macro | AUC weighted |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Fine-tuned MuRIL (900 training rows) | 0.908 | 0.911 | 0.911 | 0.908 | 0.908 | 0.907 | 0.907 | **0.983** | **0.983** |
